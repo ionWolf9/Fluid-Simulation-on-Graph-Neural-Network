@@ -1,0 +1,79 @@
+
+# FluidGNN Simulation – 2D/3D Fluid Dynamics with Graph Neural Networks
+
+Το **FluidGNN** είναι ένα project που υλοποιεί ένα **Graph Neural Network (GNN)** μοντέλο για προσομοίωση ρευστών (fluid simulation) σε 2D/3D.  
+Χρησιμοποιεί PyTorch, CUDA acceleration και custom graph-based message passing για να μάθει τη δυναμική των σωματιδίων.
+
+---
+
+## Features
+
+- **Graph-based fluid simulation** με message passing
+- **Particle neighborhood graph construction**
+- **Encode → Process → Decode GNN architecture**
+- **Training loop με CUDA acceleration**
+- **Rollout prediction για μελλοντικά fluid states**
+- **Validation pipeline**
+- **2D visualization script (`viz2d.py`)**
+- Modular Python package: `fluidGNN/`
+
+---
+- Εκπαίδευση GNN μοντέλου για fluid dynamics
+- Υποστήριξη **CUDA GPU acceleration**
+- Custom graph construction (neighbors, edges, message passing)
+- Training loop με logging ανά βήμα
+- Rollout για παραγωγή fluid simulation sequences
+- Visualization scripts (π.χ. `viz2d.py`)
+- Modular αρχιτεκτονική (graphDynamicsModel, encoder, processor, decoder)
+
+---
+
+##  Project Structure
+
+fluidGnnSim6Advance/
+│── fluidGNN/
+│   ├── init.py
+│   ├── dataLoader.py            # Φόρτωση και προετοιμασία δεδομένων
+│   ├── gnnModel.py              # GNN layers & message passing blocks
+│   ├── graphDynamicsModel.py    # Το κύριο GNN μοντέλο για fluid dynamics
+│   ├── helpfulNoise.py          # Noise injection για training stability
+│   ├── readMetadata.py          # Ανάγνωση metadata από datasets
+│   ├── rollout.py               # Rollout prediction (multi-step simulation)
+│   ├── train.py                 # Training loop
+│   └── validate.py              # Validation pipeline
+│
+│
+│── viz2d.py
+│── requirements.txt
+│── README.md
+│── data/
+│── models/
+│── photos/
+│── rollouts/
+│── render.py
+│── visualize.py
+│── rollout_predict.py
+
+---
+
+##  Training
+
+Για να ξεκινήσεις την εκπαίδευση:
+
+```bash
+python -m fluidGNN.train
+
+"C:\Users\Dimitris\AppData\Local\Programs\Python\Python310\python.exe" -m fluidGNN.train
+Using device: cuda
+Training step: X/600000. Loss: ...
+
+
+
+visualize Dataset
+python viz2d.py
+
+visualize Result
+python visualize.py
+
+
+

@@ -1,0 +1,1 @@
+from fluidGNN import graphDynamicsModel
